@@ -1,0 +1,47 @@
+{
+  "completed": true,
+  "tools": [
+    {
+      "name": "reserve_slot",
+      "status": "ok"
+    }
+  ],
+  "turns": [
+    {
+      "speaker": "user",
+      "start_ms": 0,
+      "end_ms": 1600,
+      "text": "Could I book a demo for Friday?"
+    },
+    {
+      "speaker": "agent",
+      "start_ms": 1900,
+      "end_ms": 4000,
+      "text": "What time works for you?"
+    },
+    {
+      "speaker": "user",
+      "start_ms": 4300,
+      "end_ms": 5700,
+      "text": "Two in the afternoon."
+    },
+    {
+      "speaker": "agent",
+      "start_ms": 5900,
+      "end_ms": 7100,
+      "text": "Friday at two. Let me check."
+    },
+    {
+      "speaker": "user",
+      "start_ms": 7500,
+      "end_ms": 8500,
+      "text": "Friday at two, please."
+    },
+    {
+      "speaker": "agent",
+      "start_ms": 8900,
+      "end_ms": 11200,
+      "text": "Done. Your demo is booked for Friday at two."
+    }
+  ]
+}

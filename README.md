@@ -317,3 +317,25 @@ tool-call timeline with span ids), `findings[]` (`detectors/base.py:Finding`) an
 (3.5-flash-lite); `scripts/export_web_data.py` turns them into `web/data/`.
 
 ![tracepin compare in the viewer](docs/viewer_compare.png)
+
+## Voice evaluation
+
+In the Next.js viewer select **voice** or visit `/voice/`. The bundled calls are synthetic examples of the same booking scenario. Switch between A and B, filter flagged turns, or click a timeline segment to focus its transcript row. Export metrics downloads aggregate JSON without text or filenames.
+
+Run locally with Node 24 from the repository root:
+
+```sh
+cd web
+npm ci
+npm test
+npm run dev
+# http://localhost:3000/voice/
+```
+
+Use [the example JSON](web/public/voice-example.json) as an input template. Load two versions of the same task under matched conditions. Files are evaluated in the browser and discarded on reload. Keep real transcripts out of the public directory. This route works independently of the Python OTel exporter. It does not transcribe audio.
+
+- Supply 1–2,000 turns per file (2 MB maximum). Each turn needs speaker (user or agent), start_ms and end_ms on the same relative clock (0–24 hours), and text. Merge overlapping segments from the same speaker first.
+- Reply gaps measure silence from the last user turn to the first agent reply, excluding overlapping replies. A gap exactly equal to the threshold is not slow. P50 and P95 use nearest rank. Short calls have noisy percentiles.
+- Overlap is one event per intersecting user/agent pair. Natural backchannels can trigger it. Repeated agent questions match normalized words with a terminal question mark. Neither heuristic determines intent.
+- Optional tools entries need name and status (ok or error). The optional completed boolean comes from your own evaluation. Missing labels appear as dashes. Successful tool calls with incorrect arguments require separate checks.
+- The default demo at 1,000 ms shows two slow replies, one overlap, one repeated question and one reported tool failure in A. B has none. This illustrates the interface, not a measured performance gain.
